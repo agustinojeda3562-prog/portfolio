@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu Nombre — Miniaturas y edición de video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--ink:#17151f;--muted:#6a6675;--line:#e4e1da;--accent:#5b3df5;--pop:#ffd23f;--on-accent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131a;--surface:#1d1b26;--ink:#f3f1ec;--muted:#a19dae;--line:#2d2a38;--accent:#8b75ff;--on-accent:#14131a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14131a;--surface:#1d1b26;--ink:#f3f1ec;--muted:#a19dae;--line:#2d2a38;--accent:#8b75ff;--on-accent:#14131a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:20px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:720px){nav{display:none}}
+.hero{padding:84px 0 56px}
+h1{font-size:clamp(52px,12vw,140px);line-height:.9;letter-spacing:-.04em;margin:0 0 24px;font-weight:800}
+h1 span{background:var(--pop);color:#17151f;padding:0 .12em;border-radius:.1em;display:inline-block;transform:rotate(-2deg)}
+.lead{max-width:34ch;font-size:22px;color:var(--muted);margin:0 0 28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.tools b{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;font-size:14px;font-weight:600}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em;line-height:1;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:52ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:inherit;font-size:15px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.thumb{aspect-ratio:16/9;border-radius:12px;border:0;padding:16px;display:flex;align-items:flex-end;color:#fff;font:800 22px/1 "Bricolage Grotesque",sans-serif;text-align:left;cursor:zoom-in;transition:transform .15s}
+.thumb:hover{transform:scale(1.02)}
+.thumb small{display:block;font:600 13px/1.2 "Bricolage Grotesque",sans-serif;opacity:.85;margin-top:4px}
+.hidden{display:none}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.vid{flex:0 0 auto;scroll-snap-align:start;border-radius:14px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:600}
+.vid.v{width:190px;aspect-ratio:9/16}.vid.h{width:340px;aspect-ratio:16/9}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.clients div{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:22px 10px;text-align:center;font-weight:800;font-size:19px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;font-size:19px;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.steps{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0}
+.steps div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+.steps b{font-size:26px;display:block;line-height:1}
+.pay{display:flex;gap:12px;flex-wrap:wrap}
+.pay span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 22px;font-weight:700}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.contact a,.contact button{display:block;text-align:left;font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;cursor:pointer}
+.contact a:hover,.contact button:hover{border-color:var(--accent)}
+.contact small{display:block;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(92vw,900px);width:100%;background:transparent}
+dialog::backdrop{background:rgba(10,9,14,.82)}
+.big{aspect-ratio:16/9;border-radius:16px;display:flex;align-items:flex-end;padding:28px;color:#fff;font:800 clamp(24px,5vw,48px)/1 "Bricolage Grotesque",sans-serif}
+.close{display:block;margin:12px auto 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#inicio">tunombre</a>
+<nav><a href="#proyectos">Miniaturas</a><a href="#reels">Reels</a><a href="#intros">Intros</a><a href="#clientes">Clientes</a><a href="#faq">Dudas</a></nav>
+<a class="btn" href="#contacto">Contactame</a>
+</div></header>
+
+<main id="inicio">
+<div class="wrap hero">
+<h1>tunombre</h1>
+<p class="lead">Más de <span style="background:var(--pop);color:#17151f;padding:0 .25em;border-radius:6px;font-weight:600">6 años</span> haciendo miniaturas y edición de video para creadores.</p>
+<a class="btn" href="#proyectos">Ver mi trabajo</a>
+<div class="tools"><b>Premiere Pro</b><b>After Effects</b><b>Photoshop</b><b>CapCut</b></div>
+</div>
+
+<section id="proyectos"><div class="wrap">
+<h2>Todas mis miniaturas</h2>
+<p class="sub">Más de 50 miniaturas para canales de todos los tamaños. Tocá cualquiera para verla en grande.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="reels"><div class="wrap">
+<h2>Edición de reels y shorts</h2>
+<p class="sub">Cortes verticales pensados para que se miren hasta el final.</p>
+<div class="row" id="reelRow"></div>
+</div></section>
+
+<section id="intros"><div class="wrap">
+<h2>Intros para videos largos</h2>
+<p class="sub">Aperturas y motion graphics para formato largo.</p>
+<div class="row" id="introRow"></div>
+</div></section>
+
+<section id="clientes"><div class="wrap">
+<h2>Mis clientes</h2>
+<p class="sub">Creadores que confiaron y siguen confiando en mi trabajo.</p>
+<div class="clients"><div>Canal Uno</div><div>Studio Dos</div><div>Marca Tres</div><div>Creador Cuatro</div><div>Canal Cinco</div><div>Estudio Seis</div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Dudas frecuentes</h2>
+<p class="sub">Lo que casi siempre me preguntan antes de arrancar.</p>
+<details><summary>¿Cuánto tardás en entregar?</summary><p>Miniaturas: 24 a 48 horas. Reels y shorts: 48 a 72 horas. Formato largo: 4 a 5 días.</p></details>
+<details><summary>¿Por qué elegirme?</summary><p>Tengo más de 6 años de experiencia con creadores grandes y chicos. Es un trabajo de alguien que ya conoce el oficio.</p></details>
+<details><summary>¿Tu trabajo incluye revisiones?</summary><p>Sí. Los cambios chicos sobre la misma base no se cobran. Los cambios grandes tienen un costo extra.</p></details>
+<details open><summary>¿Cómo es el pago?</summary><p>En los primeros trabajos se paga en dos partes.</p>
+<div class="steps"><div><b>50%</b>Antes de empezar</div><span>→ trabajo →</span><div><b>50%</b>Al terminar</div></div></details>
+<h2 style="margin-top:44px">Medios de pago</h2>
+<div class="pay"><span>Mercado Pago</span><span>PayPal</span><span>Transferencia</span></div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+<h2>Escribime</h2>
+<p class="sub">Por donde te quede más cómodo.</p>
+<div class="contact">
+<a href="https://instagram.com/" rel="noopener"><small>Instagram</small>@tuusuario</a>
+<a href="https://tiktok.com/" rel="noopener"><small>TikTok</small>@tuusuario</a>
+<a href="https://x.com/" rel="noopener"><small>X</small>@tuusuario</a>
+<button id="copyDiscord"><small>Discord</small><span id="dtxt">tuusuario</span></button>
+<a href="mailto:tucorreo@gmail.com"><small>Email</small>tucorreo@gmail.com</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>tunombre © 2026 — Diseño de miniaturas. Hecho en Argentina.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+<dialog id="dlg"><div class="big" id="big"></div><button class="btn close" id="closeBtn">Cerrar</button></dialog>
+
+<script>
+const cats=["Todas","Faceless","Gaming","IRL","Finanzas"];
+const cols=[["#5b3df5","#ff4d8d"],["#0f9d8a","#ffd23f"],["#ff6b35","#7a1fa2"],["#1e88e5","#0d1b4c"],["#e53935","#ffb300"],["#2e7d32","#a5d6a7"]];
+const items=Array.from({length:12},(_,i)=>({t:"Miniatura "+(i+1),c:cats[1+i%4],g:cols[i%cols.length]}));
+const grad=g=>`linear-gradient(135deg,${g[0]},${g[1]})`;
+const grid=document.getElementById("grid"),fl=document.getElementById("filters"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
+items.forEach(it=>{const b=document.createElement("button");b.className="thumb";b.dataset.c=it.c;b.style.background=grad(it.g);b.innerHTML=`<span>${it.t}<small>${it.c}</small></span>`;b.onclick=()=>{big.style.background=grad(it.g);big.textContent=it.t;dlg.showModal()};grid.appendChild(b)});
+cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",i==0);b.onclick=()=>{fl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));grid.querySelectorAll(".thumb").forEach(t=>t.classList.toggle("hidden",c!=="Todas"&&t.dataset.c!==c))};fl.appendChild(b)});
+function fill(id,n,cls,label){const r=document.getElementById(id);for(let i=0;i<n;i++){const d=document.createElement("div");d.className="vid "+cls;d.style.background=grad(cols[(i+2)%cols.length]);d.textContent=label+" "+(i+1);r.appendChild(d)}}
+fill("reelRow",6,"v","Reel");fill("introRow",4,"h","Intro");
+document.getElementById("closeBtn").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.getElementById("copyDiscord").onclick=async()=>{const s=document.getElementById("dtxt");try{await navigator.clipboard.writeText("tuusuario");s.textContent="Copiado"}catch(e){s.textContent="tuusuario"}setTimeout(()=>s.textContent="tuusuario",1500)};
+</script>
+</body>
+</html>
